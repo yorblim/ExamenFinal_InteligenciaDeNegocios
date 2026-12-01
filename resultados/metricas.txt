@@ -1,20 +1,22 @@
-Imágenes de prueba: 52
-Accuracy: 1.000
+Imágenes de prueba: 64
+Accuracy: 0.969
 
               precision    recall  f1-score   support
 
        carro      1.000     1.000     1.000        15
-        moto      1.000     1.000     1.000        18
+        moto      1.000     0.889     0.941        18
    camioneta      1.000     1.000     1.000         8
   cuatrimoto      1.000     1.000     1.000        11
+       libre      0.857     1.000     0.923        12
 
-    accuracy                          1.000        52
-   macro avg      1.000     1.000     1.000        52
-weighted avg      1.000     1.000     1.000        52
+    accuracy                          0.969        64
+   macro avg      0.971     0.978     0.973        64
+weighted avg      0.973     0.969     0.969        64
 
 Matriz de confusión (filas = real, columnas = predicho)
-['carro', 'moto', 'camioneta', 'cuatrimoto']
-[[15  0  0  0]
- [ 0 18  0  0]
- [ 0  0  8  0]
- [ 0  0  0 11]]
+['carro', 'moto', 'camioneta', 'cuatrimoto', 'libre']
+[[15  0  0  0  0]
+ [ 0 16  0  0  2]
+ [ 0  0  8  0  0]
+ [ 0  0  0 11  0]
+ [ 0  0  0  0 12]]

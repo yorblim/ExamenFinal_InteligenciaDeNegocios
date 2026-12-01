@@ -1,4 +1,4 @@
-"""Predice las 32 plazas de cada captura y genera el inventario del estacionamiento."""
+"""Predice las 32 plazas de cada captura con el SVM (5 clases) y genera el inventario."""
 import argparse
 import json
 from pathlib import Path
@@ -6,8 +6,8 @@ from pathlib import Path
 import cv2
 import joblib
 
-from comun import (CAPTURAS, CLASES, LIBRE, RESULTADOS, RUTA_MODELO, RUTA_UMBRAL,
-                   brillo_lote, densidad_bordes, enderezar, extraer_hog, leer_imagen, leer_json,
+from comun import (CAPTURAS, CLASES, LIBRE, RESULTADOS, RUTA_MODELO,
+                   enderezar, extraer_hog, leer_imagen, leer_json,
                    listar_fotos, normalizar_clase, obtener_esquinas, recortar_plazas)
 
 COLOR = {LIBRE: (0, 200, 0), "carro": (255, 140, 0), "moto": (0, 200, 255),
@@ -19,7 +19,6 @@ ap.add_argument("--manual", action="store_true", help="marcar esquinas con clics
 a = ap.parse_args()
 
 modelo = joblib.load(RUTA_MODELO)["modelo"]
-umbral = json.loads(RUTA_UMBRAL.read_text(encoding="utf-8"))["umbral"]
 fotos = [Path(p) for p in a.fotos] or listar_fotos(CAPTURAS / "evaluacion")
 (RESULTADOS / "anotadas").mkdir(parents=True, exist_ok=True)
 inventario = {}
@@ -28,15 +27,10 @@ for ruta in fotos:
     img = leer_imagen(ruta)
     esquinas, layout = obtener_esquinas(ruta, img, a.manual)
     lote = enderezar(img, esquinas, layout)
-    brillo = brillo_lote(lote)
     plazas = recortar_plazas(lote, layout)
 
-    pred = []
-    for cod, f, c, recorte in plazas:
-        if densidad_bordes(recorte, brillo) < umbral:
-            pred.append(LIBRE)                                       # regla de OpenCV
-        else:
-            pred.append(str(modelo.predict([extraer_hog(recorte)])[0]))   # HOG + SVM
+    # el SVM decide entre las 5 clases (incluida "libre") para cada una de las 32 plazas
+    pred = [str(p) for p in modelo.predict([extraer_hog(r) for _, _, _, r in plazas])]
 
     grid = [[None] * 8 for _ in range(4)]
     anotada = lote.copy()
@@ -47,7 +41,7 @@ for ruta in fotos:
         cv2.putText(anotada, p, (x + 6, y + 20), cv2.FONT_HERSHEY_SIMPLEX, 0.5, COLOR[p], 2)
     cv2.imwrite(str(RESULTADOS / "anotadas" / f"{ruta.stem}_anotada.jpg"), anotada)
 
-    conteo = {k: pred.count(k) for k in [LIBRE] + CLASES}
+    conteo = {k: pred.count(k) for k in CLASES}
     ocupadas = len(pred) - conteo[LIBRE]
     inventario[ruta.stem] = {
         "total": len(pred),

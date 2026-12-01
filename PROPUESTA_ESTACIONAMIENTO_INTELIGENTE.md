@@ -36,15 +36,16 @@ Se utilizará la misma lógica del proyecto de la tienda:
 | `moto` | Motocicleta. |
 | `camioneta` | Vehículo grande o pickup, con caja de carga. |
 | `cuatrimoto` | Cuatrimoto (ATV): vehículo pequeño de cuatro ruedas anchas y manubrio. |
+| `libre` | Plaza vacía: solo pavimento con el código de la plaza. |
 
-El modelo clasifica **exactamente 4 clases**. La plaza vacía no es una clase del modelo: se detecta con una regla de OpenCV (densidad de bordes Canny, con un umbral calculado a partir de los datos de entrenamiento) y solo sirve para el inventario de ocupación.
+El modelo clasifica **5 clases**: los 4 tipos de vehículo y `libre`. La guía pide 4; el equipo agregó la plaza vacía como quinta clase para que un solo modelo entregue también la ocupación.
 
 ### Volumen previsto
 
 | Conjunto | Fotos | Plazas etiquetadas |
 |---|---|---|
-| Entrenamiento (`captura_002`, `003`, `005`, `006`) | 4 | 128 (101 vehículos) |
-| Prueba (`captura_001`, `004`, no usadas al entrenar) | 2 | 64 (52 vehículos) |
+| Entrenamiento (`captura_002`, `003`, `005`, `006`) | 4 | 128 (101 vehículos + 27 libres) |
+| Prueba (`captura_001`, `004`, no usadas al entrenar) | 2 | 64 (52 vehículos + 12 libres) |
 
 Se tomaron **6 fotografías con el celular** a la pantalla del generador, con distribuciones distintas: equilibrada, casi vacía, llena, predominio de carros, de motos y de camionetas. La separación es **4 fotos para entrenamiento y 2 para prueba**, por foto completa.
 
@@ -60,9 +61,9 @@ Se tomaron **6 fotografías con el celular** a la pantalla del generador, con di
 ## 5. Modelo de Machine Learning
 
 - **Algoritmo:** HOG (`cv2.HOGDescriptor`) + SVM (`SVC` de scikit-learn, kernel RBF, con `StandardScaler`).
-- **Tarea:** clasificación multiclase de cada vehículo (4 clases: `carro`, `moto`, `camioneta`, `cuatrimoto`); antes, la regla de OpenCV separa las plazas vacías.
-- **Entrenamiento:** 4 fotografías (101 vehículos), separando por fotografía (no por recorte) para evitar fuga de información entre entrenamiento y validación.
-- **Evaluación:** sobre las 2 fotografías reservadas (52 vehículos). El modelo recibe solo los JPG; los JSON se abren **después** de predecir, exclusivamente para calcular métricas.
+- **Tarea:** clasificación multiclase de cada plaza (5 clases: `carro`, `moto`, `camioneta`, `cuatrimoto`, `libre`).
+- **Entrenamiento:** 4 fotografías (128 plazas), separando por fotografía (no por recorte) para evitar fuga de información entre entrenamiento y validación.
+- **Evaluación:** sobre las 2 fotografías reservadas (64 plazas). El modelo recibe solo los JPG; los JSON se abren **después** de predecir, exclusivamente para calcular métricas.
 - **Métricas:** accuracy, precisión, recall y F1 por clase, y matriz de confusión.
 - **Salida:** `inventario_por_foto.json` con el estado estimado de cada plaza.
 

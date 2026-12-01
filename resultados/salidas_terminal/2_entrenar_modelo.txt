@@ -1,7 +1,8 @@
-Imágenes de entrenamiento: 101 | características HOG por imagen: 1764
+Imágenes de entrenamiento: 128 | características HOG por imagen: 1764
   carro: 42
   moto: 18
   camioneta: 25
   cuatrimoto: 16
-Validación cruzada (4 grupos por captura): 1.000 ± 0.000
+  libre: 27
+Validación cruzada (4 grupos por captura): 0.836 ± 0.266
 Modelo guardado en modelo/modelo_hog_svm.joblib

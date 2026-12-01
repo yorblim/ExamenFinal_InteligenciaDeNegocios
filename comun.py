@@ -1,4 +1,4 @@
-"""Funciones compartidas: lectura, validación, perspectiva, recortes, HOG y plaza vacía."""
+"""Funciones compartidas: lectura, validación, esquinas, perspectiva, recortes y HOG."""
 import json
 from pathlib import Path
 
@@ -8,13 +8,11 @@ import numpy as np
 BASE = Path(__file__).resolve().parent
 CAPTURAS = BASE / "capturas"
 DATASET = BASE / "dataset"
-VACIAS = BASE / "plazas_vacias"                         # recortes de plazas vacías (no son clase)
 RUTA_MODELO = BASE / "modelo" / "modelo_hog_svm.joblib"
-RUTA_UMBRAL = BASE / "modelo" / "umbral_libre.json"
 RESULTADOS = BASE / "resultados"
 
-CLASES = ["carro", "moto", "camioneta", "cuatrimoto"]    # las 4 clases del modelo
-LIBRE = "libre"                                          # plaza vacía: la detecta OpenCV, no es clase
+CLASES = ["carro", "moto", "camioneta", "cuatrimoto", "libre"]   # las 5 clases del modelo
+LIBRE = "libre"                                                  # 5ª clase: plaza vacía
 RENOMBRAR = {"auto": "carro"}                            # el generador usa "auto"
 EXTENSIONES = (".jpg", ".jpeg", ".png")
 
@@ -57,7 +55,7 @@ def validar_etiquetas(clases, ruta):
     """Comprueba que el JSON tenga 4 filas x 8 columnas con clases conocidas."""
     if len(clases) != FILAS or any(len(f) != COLUMNAS for f in clases):
         raise ValueError(f"{ruta}: se esperaban {FILAS}x{COLUMNAS} plazas")
-    validas = set(CLASES) | {LIBRE}
+    validas = set(CLASES)
     for fila in clases:
         for k in fila:
             if normalizar_clase(k) not in validas:
@@ -166,23 +164,6 @@ def recortar_plazas(lote, layout):
             x = x0 + col * c
             plazas.append((codigo_plaza(f, col), f, col, lote[y:y + c, x:x + c].copy()))
     return plazas
-
-
-# ---------- plaza vacía (regla de OpenCV, no es parte del modelo) ----------
-def brillo_lote(lote):
-    """Brillo típico del pavimento en la foto (mediana de grises del lote enderezado)."""
-    return float(np.median(cv2.cvtColor(lote, cv2.COLOR_BGR2GRAY)))
-
-
-def densidad_bordes(recorte, brillo):
-    """Proporción de píxeles de borde (Canny) en el centro de la plaza.
-
-    Los umbrales de Canny se ajustan al brillo de cada foto (0.5x y 1.2x la mediana):
-    con umbrales fijos, una foto oscura casi no tiene bordes y una clara tiene demasiados.
-    """
-    gris = cv2.GaussianBlur(cv2.cvtColor(recorte, cv2.COLOR_BGR2GRAY), (5, 5), 0)
-    m = 14                                     # quita las líneas blancas que dividen las plazas
-    return float((cv2.Canny(gris[m:-m, m:-m], 0.5 * brillo, 1.2 * brillo) > 0).mean())
 
 
 # ---------- preprocesamiento y características ----------

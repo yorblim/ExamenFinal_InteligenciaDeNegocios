@@ -13,7 +13,5 @@ carro            42     15     57
 moto             18     18     36
 camioneta        25      8     33
 cuatrimoto       16     11     27
-TOTAL           101     52    153
-
-Plazas vacías (no entran al modelo, guardadas en plazas_vacias/): 27 train, 12 test
-Umbral de plaza vacía (densidad de bordes): 0.0301 | acierto train 0.992 | acierto test 1.000
+libre            27     12     39
+TOTAL           128     64    192

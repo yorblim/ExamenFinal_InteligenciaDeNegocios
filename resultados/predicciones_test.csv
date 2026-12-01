@@ -16,7 +16,7 @@ imagen,real,predicha,correcta
 \test\carro\captura_004_D8.png,carro,carro,True
 \test\moto\captura_001_A1.png,moto,moto,True
 \test\moto\captura_001_A3.png,moto,moto,True
-\test\moto\captura_001_A8.png,moto,moto,True
+\test\moto\captura_001_A8.png,moto,libre,False
 \test\moto\captura_001_C7.png,moto,moto,True
 \test\moto\captura_001_C8.png,moto,moto,True
 \test\moto\captura_004_A1.png,moto,moto,True
@@ -25,7 +25,7 @@ imagen,real,predicha,correcta
 \test\moto\captura_004_A5.png,moto,moto,True
 \test\moto\captura_004_A6.png,moto,moto,True
 \test\moto\captura_004_A7.png,moto,moto,True
-\test\moto\captura_004_B2.png,moto,moto,True
+\test\moto\captura_004_B2.png,moto,libre,False
 \test\moto\captura_004_B3.png,moto,moto,True
 \test\moto\captura_004_B8.png,moto,moto,True
 \test\moto\captura_004_C1.png,moto,moto,True
@@ -51,3 +51,15 @@ imagen,real,predicha,correcta
 \test\cuatrimoto\captura_004_B4.png,cuatrimoto,cuatrimoto,True
 \test\cuatrimoto\captura_004_B6.png,cuatrimoto,cuatrimoto,True
 \test\cuatrimoto\captura_004_D3.png,cuatrimoto,cuatrimoto,True
+\test\libre\captura_001_A2.png,libre,libre,True
+\test\libre\captura_001_C2.png,libre,libre,True
+\test\libre\captura_001_D1.png,libre,libre,True
+\test\libre\captura_001_D2.png,libre,libre,True
+\test\libre\captura_001_D3.png,libre,libre,True
+\test\libre\captura_001_D6.png,libre,libre,True
+\test\libre\captura_001_D8.png,libre,libre,True
+\test\libre\captura_004_B7.png,libre,libre,True
+\test\libre\captura_004_D1.png,libre,libre,True
+\test\libre\captura_004_D4.png,libre,libre,True
+\test\libre\captura_004_D5.png,libre,libre,True
+\test\libre\captura_004_D6.png,libre,libre,True

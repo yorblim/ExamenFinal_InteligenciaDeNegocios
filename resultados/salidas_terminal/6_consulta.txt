@@ -9,24 +9,22 @@ Comandos:
   comparar                 tabla con todas las fotos
   ayuda | salir
 
-> Plazas: 32 | Libres: 7 | Ocupadas: 25 | Ocupación: 78.1%
-carro: 8 | moto: 5 | camioneta: 6 | cuatrimoto: 6
+> Plazas: 32 | Libres: 6 | Ocupadas: 26 | Ocupación: 81.2%
+carro: 7 | moto: 12 | camioneta: 2 | cuatrimoto: 5
 
-> cuatrimoto: 6
+> libre: 6
 
-> camioneta: A6, A7, B2, B3, B5, B8
-
-> Libres: A2, C2, D1, D2, D3, D6, D8
+> Libres: B2, B7, D1, D4, D5, D6
 
 >     1 2 3 4 5 6 7 8
-  A M . M Q C K K M
-  B Q K K Q K C C K
-  C C . Q C Q C M M
-  D . . . C C . Q .
+  A M M Q M M M M C
+  B Q . M Q C Q . M
+  C M C K C M C M C
+  D . M Q . . . K C
   . libre  C carro  M moto  K camioneta  Q cuatrimoto
 
-> Foto           Ocup.%         libre       carro        moto   camioneta  cuatrimoto
-captura_001      78.1             7           8           5           6           6
-captura_004      84.4             5           7          13           2           5
+> Foto           Ocup.%         carro        moto   camioneta  cuatrimoto       libre
+captura_001      75.0             8           4           6           6           8
+captura_004      81.2             7          12           2           5           6
 
 > 

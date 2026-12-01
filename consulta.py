@@ -3,7 +3,7 @@ import json
 
 from comun import CLASES, LETRAS, LIBRE, RESULTADOS
 
-TODAS = [LIBRE] + CLASES
+TODAS = CLASES
 SIMBOLO = {LIBRE: ".", "carro": "C", "moto": "M", "camioneta": "K", "cuatrimoto": "Q"}
 AYUDA = """Comandos:
   fotos                    lista las fotos analizadas
@@ -54,7 +54,7 @@ while True:
         if cmd == "resumen":
             print(f"Plazas: {d['total']} | Libres: {d['libres']} | Ocupadas: {d['ocupadas']}"
                   f" | Ocupación: {d['ocupacion_pct']}%")
-            print(" | ".join(f"{c}: {d['conteo'][c]}" for c in CLASES))
+            print(" | ".join(f"{c}: {d['conteo'][c]}" for c in CLASES if c != LIBRE))
         elif cmd == "libres":
             print("Libres:", ", ".join(ubicaciones(d, LIBRE)) or "ninguna")
         else:
