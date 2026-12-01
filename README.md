@@ -60,7 +60,7 @@ Cada foto se endereza y se recorta en 32 plazas. Cada vehículo se guarda como *
 | cuatrimoto | 16 | 11 | 27 |
 | **Total** | **101** | **52** | **153** |
 
-El mínimo de la guía es 6 imágenes por clase (4 de train y 2 de test); se supera en todas. Además hubo 27 plazas vacías en train y 12 en test, que no entran al modelo.
+El mínimo de la guía es 6 imágenes por clase (4 de train y 2 de test); se supera en todas. Además hubo 27 plazas vacías en train y 12 en test. **No entran al modelo de 4 clases**: se guardan aparte en `plazas_vacias/train` y `plazas_vacias/test`, y se evalúan con `evaluar_libres.py`.
 
 ## 5. Flujo
 
@@ -80,6 +80,7 @@ Foto del celular ─► OpenCV: leer y validar ─► detectar esquinas ─► c
 | `preparar_dataset.py` | Recorta las fotos, organiza `dataset/train|test/<clase>/` y calcula el umbral de plaza vacía |
 | `entrenar_modelo.py` | Entrena `StandardScaler + SVC(RBF)` con validación cruzada por foto y guarda el modelo |
 | `evaluar_modelo.py` | Clasifica `dataset/test`: accuracy, reporte por clase y matriz de confusión |
+| `evaluar_libres.py` | Evalúa la regla de **plaza vacía** (libre/ocupada): accuracy, matriz 2×2 y errores |
 | `predecir_imagen.py` | Clasifica **imágenes individuales** (un vehículo por imagen) |
 | `predecir_estacionamiento.py` | Predice las 32 plazas de una foto completa, genera el inventario y las imágenes anotadas |
 | `consulta.py` | Consola: `resumen`, `contar`, `donde`, `libres`, `mapa`, `comparar` |
@@ -100,6 +101,7 @@ python -m venv .venv
 .venv\Scripts\python entrenar_modelo.py
 .venv\Scripts\python evaluar_modelo.py
 .venv\Scripts\python predecir_imagen.py dataset\test\moto\captura_004_A1.png
+.venv\Scripts\python evaluar_libres.py
 .venv\Scripts\python predecir_estacionamiento.py
 .venv\Scripts\python consulta.py
 ```
@@ -110,7 +112,8 @@ python -m venv .venv
 |---|---|
 | Validación cruzada en train (`GroupKFold`, 4 grupos = 4 fotos) | **1.000 ± 0.000** |
 | Accuracy en prueba (52 vehículos, 4 clases) | **1.000** (0 errores) |
-| Acierto de la regla de plaza vacía (train / test) | 0.992 / **1.000** |
+| Regla de plaza vacía en prueba (`evaluar_libres.py`) | **1.000**: 12/12 libres y 52/52 ocupadas |
+| Regla de plaza vacía en entrenamiento | 0.992: 1 error (moto A8 de `captura_002`) |
 | Plazas completas bien clasificadas en las 2 fotos de prueba | **64 / 64** |
 
 ![Matriz de confusión](resultados/matriz_confusion.png)
@@ -119,7 +122,7 @@ Foto de prueba anotada (`resultados/anotadas/captura_004_anotada.jpg`):
 
 ![Foto anotada](resultados/anotadas/captura_004_anotada.jpg)
 
-**Evidencias** en `resultados/`: `distribucion_dataset.csv`, `entrenamiento.txt`, `metricas.txt`, `matriz_confusion.png`, `predicciones_test.csv`, `inventario_por_foto.json`, `anotadas/` y `salidas_terminal/` (la salida de cada script).
+**Evidencias** en `resultados/`: `distribucion_dataset.csv`, `entrenamiento.txt`, `metricas.txt`, `matriz_confusion.png`, `predicciones_test.csv`, `matriz_libres_test.png`, `plazas_libres_test.csv`, `inventario_por_foto.json`, `anotadas/` y `salidas_terminal/` (la salida de cada script).
 
 ### Interpretación
 

@@ -1,5 +1,6 @@
-"""Recorta cada captura 4x8 en plazas, guarda los vehículos en dataset/<split>/<clase>/
-y calcula el umbral de OpenCV para reconocer plazas vacías."""
+"""Recorta cada captura 4x8 en plazas, guarda los vehículos en dataset/<split>/<clase>/,
+guarda las plazas vacías aparte en plazas_vacias/<split>/ y calcula el umbral de OpenCV
+para reconocerlas."""
 import argparse
 import csv
 import json
@@ -8,7 +9,8 @@ from pathlib import Path
 
 import cv2
 
-from comun import (CAPTURAS, CLASES, DATASET, LIBRE, RESULTADOS, RUTA_UMBRAL, brillo_lote, densidad_bordes,
+from comun import (CAPTURAS, CLASES, DATASET, LIBRE, RESULTADOS, RUTA_UMBRAL, VACIAS,
+                   brillo_lote, densidad_bordes,
                    enderezar, leer_imagen, leer_json, listar_fotos, normalizar_clase,
                    obtener_esquinas, recortar_plazas, validar_etiquetas)
 
@@ -36,7 +38,10 @@ def procesar(carpeta_fotos, destino, manual):
         for cod, f, c, recorte in recortar_plazas(lote, layout):
             clase = normalizar_clase(datos["clases"][f][c])
             muestras.append((densidad_bordes(recorte, brillo), clase == LIBRE))
-            if clase == LIBRE:                   # las plazas vacías no son una de las 4 clases
+            if clase == LIBRE:                   # las plazas vacías no son una de las 4 clases:
+                carpeta = VACIAS / Path(destino).name   # se guardan aparte, fuera de dataset/
+                carpeta.mkdir(parents=True, exist_ok=True)
+                cv2.imwrite(str(carpeta / f"{ruta.stem}_{cod}.png"), recorte)
                 libres += 1
                 continue
             carpeta = Path(destino) / clase
@@ -66,9 +71,10 @@ def main():
     ap.add_argument("--manual", action="store_true", help="marcar esquinas con clics")
     a = ap.parse_args()
 
-    for split in ("train", "test"):              # empezar limpio
-        if (DATASET / split).exists():
-            shutil.rmtree(DATASET / split)
+    for raiz in (DATASET, VACIAS):               # empezar limpio
+        for split in ("train", "test"):
+            if (raiz / split).exists():
+                shutil.rmtree(raiz / split)
 
     print("Entrenamiento:")
     tr, lib_tr, n_tr, m_tr = procesar(CAPTURAS / "entrenamiento", DATASET / "train", a.manual)
@@ -95,7 +101,8 @@ def main():
                 print(f"  ⚠ '{c}' no cumple el mínimo (4 train / 2 test): generen más capturas")
         print(f"{'TOTAL':<12}{sum(tr.values()):>7}{sum(te.values()):>7}"
               f"{sum(tr.values()) + sum(te.values()):>7}")
-    print(f"\nPlazas vacías (no entran al modelo): {lib_tr} train, {lib_te} test")
+    print(f"\nPlazas vacías (no entran al modelo, guardadas en plazas_vacias/):"
+          f" {lib_tr} train, {lib_te} test")
     print(f"Umbral de plaza vacía (densidad de bordes): {umbral:.4f}"
           f" | acierto train {acc_tr:.3f} | acierto test {acc_te:.3f}")
 

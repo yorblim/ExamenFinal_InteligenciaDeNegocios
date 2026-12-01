@@ -1,0 +1,22 @@
+Fotos de entrenamiento: 4 | plazas: 128
+Umbral de densidad de bordes: 0.0301  (menor = libre)
+Plazas libres reales: 27 | ocupadas reales: 101
+
+Accuracy libre/ocupada: 0.992
+
+Matriz de confusión (filas = real, columnas = predicho):
+               libre   ocupada
+libre             27         0
+ocupada            1       100
+
+Errores: 1
+  captura_002 A8: real=ocupada (moto) predicho=libre densidad=0.0272
+
+Plazas más cercanas al umbral:
+  captura_002 B8: moto        densidad=0.0315  ✓
+  captura_002 B3: libre       densidad=0.0287  ✓
+  captura_002 B5: libre       densidad=0.0279  ✓
+  captura_003 A1: camioneta   densidad=0.0328  ✓
+  captura_002 C8: libre       densidad=0.0273  ✓
+
+Evidencias: resultados/plazas_libres_train.csv y resultados/matriz_libres_train.png

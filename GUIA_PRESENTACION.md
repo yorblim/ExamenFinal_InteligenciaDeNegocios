@@ -121,6 +121,14 @@ Muestra accuracy, precisión, recall y F1 por clase y la matriz de confusión. A
 ```
 Muestra la clase predicha, la **confianza** (diferencia entre los dos puntajes más altos del SVM) y si coincide con la carpeta real.
 
+### Paso 5b – Plazas vacías · Jorcaef (1 min)
+```powershell
+.venv\Scripts\python evaluar_libres.py
+```
+Muestra el accuracy de libre/ocupada, la matriz 2×2, los errores y las plazas más cercanas al umbral. Abrir `resultados/matriz_libres_test.png` y la carpeta `plazas_vacias/test/`.
+
+> **Qué decir:** "La plaza vacía no es una de las 4 clases, así que no entra al SVM. La decide antes una regla de OpenCV: si la plaza tiene pocos bordes Canny, está libre. En las fotos de prueba acertó 12 de 12 libres y 52 de 52 ocupadas. Las más cercanas al umbral son las plazas con mancha de aceite (D5 y D6 de la foto 004). En entrenamiento hubo un error: una moto oscura (A8 de la foto 002) se tomó como libre."
+
 ### Paso 6 – Predecir el estacionamiento completo · Wilder (1 min)
 ```powershell
 .venv\Scripts\python predecir_estacionamiento.py
@@ -159,6 +167,7 @@ Ver la sección 5.
 | `preparar_dataset.py` | Arma `dataset/train` y `dataset/test` y calcula el umbral de plaza vacía |
 | `entrenar_modelo.py` | Entrena HOG + SVM y guarda el modelo |
 | `evaluar_modelo.py` | Accuracy, reporte y matriz de confusión con `dataset/test` |
+| `evaluar_libres.py` | Accuracy y matriz 2×2 de la regla de plaza vacía (libre/ocupada) |
 | `predecir_imagen.py` | Clasifica imágenes individuales |
 | `predecir_estacionamiento.py` | Clasifica las 32 plazas de una foto y genera el inventario |
 | `consulta.py` | Consola para consultar el inventario |
@@ -219,7 +228,8 @@ La rúbrica (criterio 4) pide explicar **las modificaciones realizadas**. Esto e
 |---|---|
 | Validación cruzada (4 fotos de train) | 1.000 ± 0.000 |
 | **Accuracy en prueba** | **1.000** (52/52) |
-| Regla de plaza vacía (train / test) | 0.992 / 1.000 |
+| Regla de plaza vacía (`evaluar_libres.py`, test) | 1.000: 12/12 libres y 52/52 ocupadas |
+| Regla de plaza vacía (train) | 0.992: 1 error |
 | Plazas completas bien clasificadas | 64/64 |
 
 **Interpretación (para decirla con sus palabras):**

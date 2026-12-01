@@ -8,6 +8,7 @@ import numpy as np
 BASE = Path(__file__).resolve().parent
 CAPTURAS = BASE / "capturas"
 DATASET = BASE / "dataset"
+VACIAS = BASE / "plazas_vacias"                         # recortes de plazas vacías (no son clase)
 RUTA_MODELO = BASE / "modelo" / "modelo_hog_svm.joblib"
 RUTA_UMBRAL = BASE / "modelo" / "umbral_libre.json"
 RESULTADOS = BASE / "resultados"
