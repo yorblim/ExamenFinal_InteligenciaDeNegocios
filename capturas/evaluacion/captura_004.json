@@ -1,0 +1,48 @@
+{
+ "captura": "captura_004",
+ "filas": 4,
+ "columnas": 8,
+ "clases": [
+  [
+   "moto",
+   "moto",
+   "cuatrimoto",
+   "moto",
+   "moto",
+   "moto",
+   "moto",
+   "auto"
+  ],
+  [
+   "cuatrimoto",
+   "moto",
+   "moto",
+   "cuatrimoto",
+   "auto",
+   "cuatrimoto",
+   "libre",
+   "moto"
+  ],
+  [
+   "moto",
+   "auto",
+   "camioneta",
+   "auto",
+   "moto",
+   "auto",
+   "moto",
+   "auto"
+  ],
+  [
+   "libre",
+   "moto",
+   "cuatrimoto",
+   "libre",
+   "libre",
+   "libre",
+   "camioneta",
+   "auto"
+  ]
+ ],
+ "semilla": 8416
+}

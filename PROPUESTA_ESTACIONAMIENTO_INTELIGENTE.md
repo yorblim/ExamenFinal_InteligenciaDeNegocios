@@ -43,15 +43,15 @@ El modelo clasifica **exactamente 4 clases**. La plaza vacía no es una clase de
 
 | Conjunto | Fotos | Plazas etiquetadas |
 |---|---|---|
-| Entrenamiento | 15 | 480 |
-| Evaluación (fotos nuevas, no usadas al entrenar) | 5 | 160 |
+| Entrenamiento (`captura_002`, `003`, `005`, `006`) | 4 | 128 (101 vehículos) |
+| Prueba (`captura_001`, `004`, no usadas al entrenar) | 2 | 64 (52 vehículos) |
 
-Las 5 fotos de evaluación incluyen: exhibición equilibrada, estacionamiento casi vacío, estacionamiento lleno, predominio de motos y una distribución personalizada.
+Se tomaron **6 fotografías con el celular** a la pantalla del generador, con distribuciones distintas: equilibrada, casi vacía, llena, predominio de carros, de motos y de camionetas. La separación es **4 fotos para entrenamiento y 2 para prueba**, por foto completa.
 
 ## 4. Procesamiento con OpenCV
 
 1. **Lectura** de la fotografía JPG.
-2. **Selección de las 4 esquinas** exteriores de la cuadrícula (sup. izq., sup. der., inf. der., inf. izq.).
+2. **Detección automática de las 4 esquinas** de la cuadrícula (máscara de blancos en HSV + apertura morfológica vertical para aislar las líneas de las plazas). Si falla, se marcan con 4 clics.
 3. **Corrección de perspectiva** (`getPerspectiveTransform` + `warpPerspective`) para obtener una vista frontal uniforme.
 4. **Segmentación en 32 recortes**, uno por plaza.
 5. **Normalización:** redimensionado a 64×64 y conversión a escala de grises.
@@ -61,8 +61,8 @@ Las 5 fotos de evaluación incluyen: exhibición equilibrada, estacionamiento ca
 
 - **Algoritmo:** HOG (`cv2.HOGDescriptor`) + SVM (`SVC` de scikit-learn, kernel RBF, con `StandardScaler`).
 - **Tarea:** clasificación multiclase de cada vehículo (4 clases: `carro`, `moto`, `camioneta`, `cuatrimoto`); antes, la regla de OpenCV separa las plazas vacías.
-- **Entrenamiento:** 15 fotografías, separando por fotografía (no por recorte) para evitar fuga de información entre entrenamiento y validación.
-- **Evaluación:** sobre las 5 fotografías nuevas. El modelo recibe solo los JPG; los JSON se abren **después** de predecir, exclusivamente para calcular métricas.
+- **Entrenamiento:** 4 fotografías (101 vehículos), separando por fotografía (no por recorte) para evitar fuga de información entre entrenamiento y validación.
+- **Evaluación:** sobre las 2 fotografías reservadas (52 vehículos). El modelo recibe solo los JPG; los JSON se abren **después** de predecir, exclusivamente para calcular métricas.
 - **Métricas:** accuracy, precisión, recall y F1 por clase, y matriz de confusión.
 - **Salida:** `inventario_por_foto.json` con el estado estimado de cada plaza.
 
@@ -120,17 +120,17 @@ Foto (celular) ──► OpenCV: esquinas + perspectiva + 32 recortes ──► 
 ## 8. Entregables
 
 - Código fuente (preparación del dataset, entrenamiento, predicción/evaluación, consola).
-- 15 fotos de entrenamiento y 5 de evaluación, con sus JSON (se suben al repositorio, organizadas por clase en `dataset/train` y `dataset/test`).
+- 4 fotos de entrenamiento y 2 de prueba, con sus JSON (se suben al repositorio, organizadas por clase en `dataset/train` y `dataset/test`).
 - Informe de evaluación con métricas y matriz de confusión.
 - Demostración de la interfaz de consulta.
 - Conclusión breve sobre rendimiento y limitaciones.
 
 ## 9. Alcance y limitaciones
 
-- La evaluación es **exploratoria**: 160 plazas en 5 fotografías.
+- La evaluación es **exploratoria**: 64 plazas en 2 fotografías.
 - Las plazas de una misma foto comparten iluminación y ángulo, por lo que **no son observaciones independientes**.
 - Se usan ilustraciones controladas; **no se demuestra** reconocimiento de vehículos reales ni condiciones como lluvia, sombras fuertes u oclusiones.
-- Mejoras futuras: más fotos, más variedad de iluminación, detección automática de las esquinas y un clasificador más robusto (por ejemplo, una red convolucional).
+- Mejoras futuras: más fotos, más variedad de iluminación, detección de esquinas más robusta y un clasificador más robusto (por ejemplo, una red convolucional).
 
 ## 10. Distribución de tareas
 

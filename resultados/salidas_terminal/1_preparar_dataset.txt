@@ -1,33 +1,19 @@
 Entrenamiento:
-  captura_001.jpg: 32 plazas procesadas
-  captura_002.jpg: 32 plazas procesadas
-  captura_003.jpg: 32 plazas procesadas
-  captura_004.jpg: 32 plazas procesadas
-  captura_005.jpg: 32 plazas procesadas
-  captura_006.jpg: 32 plazas procesadas
-  captura_007.jpg: 32 plazas procesadas
-  captura_008.jpg: 32 plazas procesadas
-  captura_009.jpg: 32 plazas procesadas
-  captura_010.jpg: 32 plazas procesadas
-  captura_011.jpg: 32 plazas procesadas
-  captura_012.jpg: 32 plazas procesadas
-  captura_013.jpg: 32 plazas procesadas
-  captura_014.jpg: 32 plazas procesadas
-  captura_015.jpg: 32 plazas procesadas
+  captura_002.jpeg: 32 plazas procesadas
+  captura_003.jpeg: 32 plazas procesadas
+  captura_005.jpeg: 32 plazas procesadas
+  captura_006.jpeg: 32 plazas procesadas
 Prueba:
-  captura_031.jpg: 32 plazas procesadas
-  captura_032.jpg: 32 plazas procesadas
-  captura_033.jpg: 32 plazas procesadas
-  captura_034.jpg: 32 plazas procesadas
-  captura_035.jpg: 32 plazas procesadas
+  captura_001.jpeg: 32 plazas procesadas
+  captura_004.jpeg: 32 plazas procesadas
 
-Fotos: 15 de entrenamiento, 5 de prueba
+Fotos: 4 de entrenamiento, 2 de prueba
 Clase         Train   Test  Total
-carro            61     26     87
-moto             86     27    113
-camioneta        66     21     87
-cuatrimoto       85     21    106
-TOTAL           298     95    393
+carro            42     15     57
+moto             18     18     36
+camioneta        25      8     33
+cuatrimoto       16     11     27
+TOTAL           101     52    153
 
-Plazas vacías (no entran al modelo): 182 train, 65 test
-Umbral de plaza vacía (densidad de bordes): 0.0287 | acierto train 0.996 | acierto test 0.994
+Plazas vacías (no entran al modelo): 27 train, 12 test
+Umbral de plaza vacía (densidad de bordes): 0.0301 | acierto train 0.992 | acierto test 1.000

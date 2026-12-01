@@ -1,6 +1,6 @@
 Clases: ['carro', 'moto', 'camioneta', 'cuatrimoto']
-Imágenes de entrenamiento: 298
+Imágenes de entrenamiento: 101
 Características HOG: 1764
 Modelo: StandardScaler + SVC(kernel=rbf, C=10, gamma=scale)
-Validación cruzada por captura (5 folds): 0.997 ± 0.007
-Scores por fold: [0.983, 1.0, 1.0, 1.0, 1.0]
+Validación cruzada por captura (4 folds): 1.000 ± 0.000
+Scores por fold: [1.0, 1.0, 1.0, 1.0]

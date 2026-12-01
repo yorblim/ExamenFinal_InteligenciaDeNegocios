@@ -1,76 +1,48 @@
 {
+ "captura": "captura_005",
  "filas": 4,
  "columnas": 8,
  "clases": [
   [
-   "cuatrimoto",
-   "libre",
-   "libre",
-   "moto",
    "auto",
    "auto",
-   "libre",
-   "moto"
-  ],
-  [
-   "libre",
-   "libre",
-   "libre",
-   "libre",
-   "libre",
-   "moto",
+   "auto",
+   "auto",
+   "auto",
    "cuatrimoto",
-   "cuatrimoto"
+   "auto",
+   "auto"
   ],
   [
-   "libre",
-   "libre",
-   "libre",
-   "camioneta",
+   "auto",
+   "auto",
+   "auto",
+   "auto",
+   "auto",
+   "auto",
+   "auto",
+   "auto"
+  ],
+  [
    "moto",
-   "camioneta",
+   "auto",
    "libre",
+   "auto",
+   "auto",
+   "auto",
+   "auto",
    "auto"
   ],
   [
    "cuatrimoto",
    "moto",
-   "moto",
-   "libre",
-   "libre",
-   "camioneta",
    "auto",
-   "libre"
+   "auto",
+   "camioneta",
+   "cuatrimoto",
+   "auto",
+   "auto"
   ]
  ],
- "esquinas": [
-  [
-   78.0,
-   81.0
-  ],
-  [
-   1142.0,
-   86.0
-  ],
-  [
-   1134.0,
-   714.0
-  ],
-  [
-   78.0,
-   723.0
-  ]
- ],
- "layout": {
-  "lote_ancho": 1020,
-  "lote_alto": 690,
-  "celda": 120,
-  "x0": 30,
-  "ys": [
-   70,
-   190,
-   380,
-   500
-  ]
- }
+ "semilla": 58027
 }

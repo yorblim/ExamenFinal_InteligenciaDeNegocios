@@ -1,0 +1,4 @@
+captura_001: ocupación 78.1% {'libre': 7, 'carro': 8, 'moto': 5, 'camioneta': 6, 'cuatrimoto': 6} | aciertos 32/32
+captura_004: ocupación 84.4% {'libre': 5, 'carro': 7, 'moto': 13, 'camioneta': 2, 'cuatrimoto': 5} | aciertos 32/32
+Inventario guardado en resultados/inventario_por_foto.json
+Imágenes anotadas en resultados/anotadas/

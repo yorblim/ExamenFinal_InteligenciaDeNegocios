@@ -69,7 +69,7 @@ def codigo_plaza(f, c):
 
 # ---------- perspectiva y recortes ----------
 def seleccionar_esquinas(img):
-    """Clic en las 4 esquinas del estacionamiento: sup-izq, sup-der, inf-der, inf-izq."""
+    """Clic en las 4 esquinas de la cuadrícula de plazas (esquina exterior de A1, A8, D8 y D1)."""
     escala = min(1.0, 1200 / img.shape[1])
     vista = cv2.resize(img, None, fx=escala, fy=escala)
     pts = []
@@ -93,24 +93,66 @@ def seleccionar_esquinas(img):
     return pts
 
 
+def detectar_esquinas(img):
+    """Detecta automáticamente las 4 esquinas de la cuadrícula de plazas con OpenCV.
+
+    1. Máscara de píxeles blancos (saturación baja y brillo alto) en HSV.
+    2. Apertura morfológica con un kernel vertical: solo sobreviven las líneas
+       verticales largas que separan las plazas (se borran textos y vehículos).
+    3. Se toman los extremos de las líneas de la mitad superior (filas A-B) y de
+       la inferior (filas C-D): la más a la izquierda y la más a la derecha.
+    Devuelve [sup-izq, sup-der, inf-der, inf-izq] o None si no las encuentra.
+    """
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    blanco = ((hsv[:, :, 1] < 60) & (hsv[:, :, 2] > 170)).astype(np.uint8) * 255
+    alto = max(40, img.shape[0] // 20)
+    kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (1, alto))
+    verticales = cv2.morphologyEx(blanco, cv2.MORPH_OPEN, kernel)
+    n, etiquetas, stats, _ = cv2.connectedComponentsWithStats(verticales)
+    arriba, abajo = [], []
+    for i in range(1, n):
+        x, y, w, h, _ = stats[i]
+        if h < 1.6 * alto or w > 40:
+            continue
+        ys, xs = np.where(etiquetas == i)
+        sup = (float(xs[ys == ys.min()].mean()), float(ys.min()))
+        inf = (float(xs[ys == ys.max()].mean()), float(ys.max()))
+        (arriba if sup[1] < img.shape[0] * 0.4 else abajo).append((sup, inf))
+    if len(arriba) < 2 or len(abajo) < 2:
+        return None
+    esquinas = [min(arriba, key=lambda s: s[0][0])[0], max(arriba, key=lambda s: s[0][0])[0],
+                max(abajo, key=lambda s: s[1][0])[1], min(abajo, key=lambda s: s[1][0])[1]]
+    area = cv2.contourArea(np.float32(esquinas))
+    if area < 0.2 * img.shape[0] * img.shape[1]:          # demasiado pequeña: detección dudosa
+        return None
+    return esquinas
+
+
+def esquinas_en_layout(layout):
+    """Dónde quedan las 4 esquinas de la cuadrícula en la vista frontal (sin perspectiva)."""
+    x0, c, ys = layout["x0"], layout["celda"], layout["ys"]
+    x1, y1 = x0 + COLUMNAS * c, ys[-1] + c
+    return [[x0, ys[0]], [x1, ys[0]], [x1, y1], [x0, y1]]
+
+
 def obtener_esquinas(ruta_img, img, manual=False):
-    """Esquinas del lote en la foto: del JSON (solo geometría), imagen completa o clics."""
-    datos = leer_json(ruta_img)
-    layout = (datos or {}).get("layout", LAYOUT_POR_DEFECTO)
-    if not manual and datos and "esquinas" in datos:
-        return datos["esquinas"], layout
+    """Esquinas de la cuadrícula en la foto: detección automática o, si falla, clics."""
+    layout = LAYOUT_POR_DEFECTO
     h, w = img.shape[:2]
     if not manual and (w, h) == (layout["lote_ancho"], layout["lote_alto"]):
-        return [[0, 0], [w, 0], [w, h], [0, h]], layout      # PNG directo del generador HTML
+        return esquinas_en_layout(layout), layout           # PNG directo del generador HTML
+    if not manual:
+        esquinas = detectar_esquinas(img)
+        if esquinas is not None:
+            return esquinas, layout
+        print(f"  No se detectaron las esquinas de {Path(ruta_img).name}: márquelas con clics")
     return seleccionar_esquinas(img), layout
 
 
 def enderezar(img, esquinas, layout):
-    """Corrige la perspectiva para obtener una vista frontal del lote."""
+    """Corrige la perspectiva: lleva la cuadrícula de la foto a una vista frontal fija."""
     w, h = layout["lote_ancho"], layout["lote_alto"]
-    src = np.float32(esquinas)
-    dst = np.float32([[0, 0], [w, 0], [w, h], [0, h]])
-    M = cv2.getPerspectiveTransform(src, dst)
+    M = cv2.getPerspectiveTransform(np.float32(esquinas), np.float32(esquinas_en_layout(layout)))
     return cv2.warpPerspective(img, M, (w, h))
 
 

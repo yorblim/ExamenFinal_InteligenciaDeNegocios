@@ -23,7 +23,7 @@ print(f"Validación cruzada ({n} grupos por captura): {scores.mean():.3f} ± {sc
 modelo.fit(X, y)
 RUTA_MODELO.parent.mkdir(exist_ok=True)
 joblib.dump({"modelo": modelo, "clases": CLASES, "tam": TAM}, RUTA_MODELO)
-print(f"Modelo guardado en {RUTA_MODELO}")
+print("Modelo guardado en modelo/modelo_hog_svm.joblib")
 
 RESULTADOS.mkdir(exist_ok=True)
 (RESULTADOS / "entrenamiento.txt").write_text(
