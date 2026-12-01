@@ -1,0 +1,282 @@
+{
+ "captura_031": {
+  "total": 32,
+  "libres": 3,
+  "ocupadas": 29,
+  "ocupacion_pct": 90.6,
+  "conteo": {
+   "libre": 3,
+   "carro": 10,
+   "moto": 6,
+   "camioneta": 2,
+   "cuatrimoto": 11
+  },
+  "plazas": [
+   [
+    "libre",
+    "carro",
+    "carro",
+    "cuatrimoto",
+    "cuatrimoto",
+    "carro",
+    "carro",
+    "libre"
+   ],
+   [
+    "camioneta",
+    "cuatrimoto",
+    "camioneta",
+    "cuatrimoto",
+    "cuatrimoto",
+    "moto",
+    "libre",
+    "cuatrimoto"
+   ],
+   [
+    "moto",
+    "cuatrimoto",
+    "cuatrimoto",
+    "moto",
+    "cuatrimoto",
+    "cuatrimoto",
+    "moto",
+    "cuatrimoto"
+   ],
+   [
+    "carro",
+    "carro",
+    "carro",
+    "carro",
+    "carro",
+    "moto",
+    "carro",
+    "moto"
+   ]
+  ],
+  "aciertos_vs_json": "31/32"
+ },
+ "captura_032": {
+  "total": 32,
+  "libres": 21,
+  "ocupadas": 11,
+  "ocupacion_pct": 34.4,
+  "conteo": {
+   "libre": 21,
+   "carro": 2,
+   "moto": 3,
+   "camioneta": 4,
+   "cuatrimoto": 2
+  },
+  "plazas": [
+   [
+    "libre",
+    "cuatrimoto",
+    "libre",
+    "libre",
+    "moto",
+    "libre",
+    "libre",
+    "camioneta"
+   ],
+   [
+    "moto",
+    "libre",
+    "libre",
+    "libre",
+    "libre",
+    "libre",
+    "carro",
+    "libre"
+   ],
+   [
+    "libre",
+    "libre",
+    "cuatrimoto",
+    "libre",
+    "camioneta",
+    "libre",
+    "carro",
+    "libre"
+   ],
+   [
+    "libre",
+    "camioneta",
+    "libre",
+    "libre",
+    "libre",
+    "libre",
+    "camioneta",
+    "moto"
+   ]
+  ],
+  "aciertos_vs_json": "32/32"
+ },
+ "captura_033": {
+  "total": 32,
+  "libres": 12,
+  "ocupadas": 20,
+  "ocupacion_pct": 62.5,
+  "conteo": {
+   "libre": 12,
+   "carro": 3,
+   "moto": 6,
+   "camioneta": 8,
+   "cuatrimoto": 3
+  },
+  "plazas": [
+   [
+    "cuatrimoto",
+    "libre",
+    "camioneta",
+    "camioneta",
+    "libre",
+    "camioneta",
+    "moto",
+    "libre"
+   ],
+   [
+    "camioneta",
+    "libre",
+    "moto",
+    "carro",
+    "libre",
+    "moto",
+    "carro",
+    "libre"
+   ],
+   [
+    "cuatrimoto",
+    "libre",
+    "libre",
+    "moto",
+    "cuatrimoto",
+    "camioneta",
+    "camioneta",
+    "moto"
+   ],
+   [
+    "camioneta",
+    "carro",
+    "libre",
+    "moto",
+    "libre",
+    "libre",
+    "camioneta",
+    "libre"
+   ]
+  ],
+  "aciertos_vs_json": "32/32"
+ },
+ "captura_034": {
+  "total": 32,
+  "libres": 7,
+  "ocupadas": 25,
+  "ocupacion_pct": 78.1,
+  "conteo": {
+   "libre": 7,
+   "carro": 7,
+   "moto": 9,
+   "camioneta": 5,
+   "cuatrimoto": 4
+  },
+  "plazas": [
+   [
+    "carro",
+    "moto",
+    "libre",
+    "moto",
+    "camioneta",
+    "cuatrimoto",
+    "libre",
+    "libre"
+   ],
+   [
+    "camioneta",
+    "moto",
+    "cuatrimoto",
+    "moto",
+    "moto",
+    "libre",
+    "moto",
+    "camioneta"
+   ],
+   [
+    "moto",
+    "carro",
+    "camioneta",
+    "libre",
+    "carro",
+    "carro",
+    "cuatrimoto",
+    "carro"
+   ],
+   [
+    "moto",
+    "libre",
+    "cuatrimoto",
+    "moto",
+    "libre",
+    "carro",
+    "carro",
+    "camioneta"
+   ]
+  ],
+  "aciertos_vs_json": "32/32"
+ },
+ "captura_035": {
+  "total": 32,
+  "libres": 23,
+  "ocupadas": 9,
+  "ocupacion_pct": 28.1,
+  "conteo": {
+   "libre": 23,
+   "carro": 4,
+   "moto": 2,
+   "camioneta": 2,
+   "cuatrimoto": 1
+  },
+  "plazas": [
+   [
+    "libre",
+    "libre",
+    "carro",
+    "libre",
+    "libre",
+    "libre",
+    "libre",
+    "carro"
+   ],
+   [
+    "carro",
+    "libre",
+    "libre",
+    "libre",
+    "libre",
+    "libre",
+    "moto",
+    "libre"
+   ],
+   [
+    "libre",
+    "moto",
+    "camioneta",
+    "libre",
+    "libre",
+    "camioneta",
+    "libre",
+    "libre"
+   ],
+   [
+    "libre",
+    "libre",
+    "libre",
+    "libre",
+    "libre",
+    "libre",
+    "cuatrimoto",
+    "carro"
+   ]
+  ],
+  "aciertos_vs_json": "32/32"
+ }
+}

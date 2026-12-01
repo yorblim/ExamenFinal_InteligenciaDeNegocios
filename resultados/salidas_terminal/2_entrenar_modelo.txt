@@ -1,0 +1,7 @@
+Imágenes de entrenamiento: 298 | características HOG por imagen: 1764
+  carro: 61
+  moto: 86
+  camioneta: 66
+  cuatrimoto: 85
+Validación cruzada (5 grupos por captura): 0.997 ± 0.007
+Modelo guardado en C:\Users\HP\Downloads\Estacionamiento Inteligente\Estacionamiento Inteligente\modelo\modelo_hog_svm.joblib

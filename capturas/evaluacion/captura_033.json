@@ -1,0 +1,76 @@
+{
+ "filas": 4,
+ "columnas": 8,
+ "clases": [
+  [
+   "cuatrimoto",
+   "libre",
+   "camioneta",
+   "camioneta",
+   "libre",
+   "camioneta",
+   "moto",
+   "libre"
+  ],
+  [
+   "camioneta",
+   "libre",
+   "moto",
+   "auto",
+   "libre",
+   "moto",
+   "auto",
+   "libre"
+  ],
+  [
+   "cuatrimoto",
+   "libre",
+   "libre",
+   "moto",
+   "cuatrimoto",
+   "camioneta",
+   "camioneta",
+   "moto"
+  ],
+  [
+   "camioneta",
+   "auto",
+   "libre",
+   "moto",
+   "libre",
+   "libre",
+   "camioneta",
+   "libre"
+  ]
+ ],
+ "esquinas": [
+  [
+   66.0,
+   65.0
+  ],
+  [
+   1100.0,
+   78.0
+  ],
+  [
+   1142.0,
+   662.0
+  ],
+  [
+   53.0,
+   677.0
+  ]
+ ],
+ "layout": {
+  "lote_ancho": 1020,
+  "lote_alto": 690,
+  "celda": 120,
+  "x0": 30,
+  "ys": [
+   70,
+   190,
+   380,
+   500
+  ]
+ }
+}

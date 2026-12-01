@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Material antiguo (versión previa con 5 clases y sin cuatrimotos): no forma parte de la entrega
+_capturas_antiguas/
+fotos y json/

@@ -1,0 +1,24 @@
+Imágenes de prueba: 95
+Accuracy: 1.000
+
+              precision    recall  f1-score   support
+
+       carro      1.000     1.000     1.000        26
+        moto      1.000     1.000     1.000        27
+   camioneta      1.000     1.000     1.000        21
+  cuatrimoto      1.000     1.000     1.000        21
+
+    accuracy                          1.000        95
+   macro avg      1.000     1.000     1.000        95
+weighted avg      1.000     1.000     1.000        95
+
+Matriz de confusión (filas = real, columnas = predicho):
+                   carro        moto   camioneta  cuatrimoto
+carro                 26           0           0           0
+moto                   0          27           0           0
+camioneta              0           0          21           0
+cuatrimoto             0           0           0          21
+
+Errores: 0
+
+Evidencias guardadas en resultados/

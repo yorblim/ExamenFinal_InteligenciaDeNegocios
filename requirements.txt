@@ -1,0 +1,5 @@
+opencv-python>=4.8,<5   # OpenCV 5 ya no trae cv2.HOGDescriptor en el paquete base
+numpy
+scikit-learn
+joblib
+matplotlib
