@@ -14,7 +14,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 
-from comun import CLASES, DATASET, RUTA_MODELO, extraer_hog, leer_imagen, listar_fotos
+from comun import CLASES, DATASET, RUTA_MODELO, extraer_hog, leer_imagen
 
 ap = argparse.ArgumentParser()
 ap.add_argument("rutas", nargs="*", help="imágenes o carpetas (por defecto dataset/test)")

@@ -93,13 +93,19 @@ Foto del celular ─► OpenCV: leer y validar ─► detectar esquinas ─► c
 ```powershell
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python preparar_dataset.py
+.venv\Scripts\python preparar_dataset.py            # o --ver / --manual (ver abajo)
 .venv\Scripts\python entrenar_modelo.py
 .venv\Scripts\python evaluar_modelo.py
 .venv\Scripts\python predecir_imagen.py dataset\test\libre\captura_004_D1.png
 .venv\Scripts\python predecir_estacionamiento.py
 .venv\Scripts\python consulta.py
 ```
+
+**Revisar el corte con los nombres de las clases:**
+- `preparar_dataset.py --ver`: muestra cada foto enderezada con el nombre de la clase (del JSON) escrito en cada plaza.
+- `preparar_dataset.py --manual`: marcas con clics las 4 esquinas (A1, A8, D8, D1) y luego ves la misma vista.
+- En la vista: **Enter** = aceptar, **R** = volver a marcar, **Esc** = cancelar.
+- Las fotos etiquetadas se guardan siempre en `resultados/etiquetadas/`.
 
 ## 7. Resultados
 

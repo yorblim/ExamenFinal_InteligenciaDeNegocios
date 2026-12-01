@@ -92,6 +92,44 @@ def seleccionar_esquinas(img):
     return pts
 
 
+COLORES = {"libre": (0, 200, 0), "carro": (255, 140, 0), "moto": (0, 200, 255),
+           "camioneta": (0, 0, 230), "cuatrimoto": (200, 0, 200)}
+
+
+def dibujar_plazas(lote, layout, etiquetas):
+    """Dibuja el recuadro de cada plaza y escribe su clase (etiquetas: matriz 4x8)."""
+    vista = lote.copy()
+    s, x0 = layout["celda"], layout["x0"]
+    for f, y in enumerate(layout["ys"]):
+        for c in range(COLUMNAS):
+            x = x0 + c * s
+            k = etiquetas[f][c]
+            col = COLORES.get(k, (255, 255, 255))
+            cv2.rectangle(vista, (x + 3, y + 3), (x + s - 3, y + s - 3), col, 3)
+            cv2.rectangle(vista, (x + 3, y + 3), (x + s - 3, y + 24), col, -1)   # fondo del texto
+            cv2.putText(vista, k, (x + 7, y + 19), cv2.FONT_HERSHEY_SIMPLEX, 0.5,
+                        (255, 255, 255), 1, cv2.LINE_AA)
+    return vista
+
+
+def mostrar_vista(vista, titulo):
+    """Muestra la vista previa. Devuelve 'ok' (Enter/espacio), 'repetir' (R) o 'cancelar' (Esc)."""
+    ventana = f"{titulo}  |  Enter = aceptar   R = volver a marcar   Esc = cancelar"
+    cv2.imshow(ventana, vista)
+    while True:
+        tecla = cv2.waitKey(0) & 0xFF
+        if tecla in (13, 10, 32):
+            resultado = "ok"
+        elif tecla in (ord("r"), ord("R")):
+            resultado = "repetir"
+        elif tecla == 27:
+            resultado = "cancelar"
+        else:
+            continue
+        cv2.destroyWindow(ventana)
+        return resultado
+
+
 def detectar_esquinas(img):
     """Detecta automáticamente las 4 esquinas de la cuadrícula de plazas con OpenCV.
 

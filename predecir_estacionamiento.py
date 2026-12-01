@@ -7,11 +7,9 @@ import cv2
 import joblib
 
 from comun import (CAPTURAS, CLASES, LIBRE, RESULTADOS, RUTA_MODELO,
-                   enderezar, extraer_hog, leer_imagen, leer_json,
+                   dibujar_plazas, enderezar, extraer_hog, leer_imagen, leer_json,
                    listar_fotos, normalizar_clase, obtener_esquinas, recortar_plazas)
 
-COLOR = {LIBRE: (0, 200, 0), "carro": (255, 140, 0), "moto": (0, 200, 255),
-         "camioneta": (0, 0, 230), "cuatrimoto": (200, 0, 200)}
 
 ap = argparse.ArgumentParser()
 ap.add_argument("fotos", nargs="*", help="rutas de fotos (por defecto capturas/evaluacion)")
@@ -33,12 +31,9 @@ for ruta in fotos:
     pred = [str(p) for p in modelo.predict([extraer_hog(r) for _, _, _, r in plazas])]
 
     grid = [[None] * 8 for _ in range(4)]
-    anotada = lote.copy()
     for (cod, f, c, _), p in zip(plazas, pred):
         grid[f][c] = p
-        x, y, s = layout["x0"] + c * layout["celda"], layout["ys"][f], layout["celda"]
-        cv2.rectangle(anotada, (x + 3, y + 3), (x + s - 3, y + s - 3), COLOR[p], 3)
-        cv2.putText(anotada, p, (x + 6, y + 20), cv2.FONT_HERSHEY_SIMPLEX, 0.5, COLOR[p], 2)
+    anotada = dibujar_plazas(lote, layout, grid)                      # clase PREDICHA por plaza
     cv2.imwrite(str(RESULTADOS / "anotadas" / f"{ruta.stem}_anotada.jpg"), anotada)
 
     conteo = {k: pred.count(k) for k in CLASES}

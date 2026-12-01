@@ -93,6 +93,12 @@ Unos 6–8 minutos en total. Cada comando se copia en la terminal y se pulsa Ent
 ```
 Muestra las fotos procesadas y la **tabla de imágenes por clase**. Después, abrir en el explorador `dataset/train/moto/` y `dataset/test/libre/`.
 
+**Para mostrar el corte con los nombres de las clases en cada plaza:**
+```powershell
+.venv\Scripts\python preparar_dataset.py --manual
+```
+En cada foto, hacer clic en las 4 esquinas: ① arriba a la izquierda de A1, ② arriba a la derecha de A8, ③ abajo a la derecha de D8 y ④ abajo a la izquierda de D1. Aparece la foto enderezada con cada plaza recuadrada y su clase escrita (carro, moto, libre…). Pulsar **Enter** si está bien o **R** para volver a marcar. Para verlo sin clics, con las esquinas automáticas: `preparar_dataset.py --ver`. Las imágenes quedan en `resultados/etiquetadas/`.
+
 > **Qué decir:** "OpenCV lee y valida cada foto y detecta solo las 4 esquinas de la cuadrícula usando las líneas blancas. Luego corrige la perspectiva y recorta las 32 plazas. Cada recorte se guarda en la carpeta de su clase, y el nombre de la carpeta es la etiqueta. Usamos 4 fotos para entrenamiento y 2 para prueba, separadas por foto, así que ninguna imagen de prueba sale de una foto de entrenamiento. Tenemos 128 imágenes de entrenamiento y 64 de prueba."
 
 ### Paso 3 – Entrenar · Iarley (1 min)
