@@ -138,3 +138,7 @@ Foto de prueba anotada (`resultados/anotadas/captura_004_anotada.jpg`):
 ## 8. Uso de IA
 
 Se usó un asistente de IA como apoyo para escribir y depurar el código, como permite la guía. El equipo ejecutó y verificó cada paso, y puede explicar las decisiones.
+
+## 9. Guía de presentación
+
+Ver [GUIA_PRESENTACION.md](GUIA_PRESENTACION.md): Fase 1, demostración paso a paso, explicación del código y preguntas probables.
