@@ -187,6 +187,22 @@ Ver la sección 5.
    - Los umbrales de Canny se ajustan al brillo de cada foto (0.5× y 1.2× la mediana).
    - El umbral que separa vacía de ocupada **se calcula con las fotos de entrenamiento** (0.030), no se inventa.
 
+### Modificaciones respecto al proyecto de la tienda (`cv-lab`)
+
+La rúbrica (criterio 4) pide explicar **las modificaciones realizadas**. Esto es lo que cambiamos respecto a los archivos de referencia que nombra la guía (sección 4.4):
+
+| Referencia | Qué cambiamos y por qué |
+|---|---|
+| `cv-lab/preparar_dataset.py` (cuadrícula 4×8 de un anaquel) | Nuestro `preparar_dataset.py` sigue partiendo de una foto 4×8, pero ahora **guarda cada vehículo como imagen individual** en `dataset/train/<clase>/` o `dataset/test/<clase>/`, como pide la guía. Además: 1) **detecta solo las esquinas** de la cuadrícula con las líneas blancas (`detectar_esquinas`); 2) **no guarda las plazas vacías**, porque no son una de las 4 clases; 3) renombra `auto` a `carro`; 4) calcula el umbral de plaza vacía con las fotos de entrenamiento. |
+| `cv-lab/entrenar_modelo.py` | Clases nuevas (`carro`, `moto`, `camioneta`, `cuatrimoto`). Las imágenes se leen desde las carpetas, y **el nombre de la carpeta es la etiqueta**. Train y test se **separan por foto completa** (4 y 2). La validación cruzada usa `GroupKFold` por foto, para que las plazas de una misma foto no queden a los dos lados. Se agregó `equalizeHist` por las diferencias de luz de las fotos con celular. |
+| `cv-lab/predecir_anaqueles.py` | Ahora hay dos programas: **`predecir_imagen.py`**, que recibe **imágenes individuales** como pide la guía, y `predecir_estacionamiento.py`, que aplica el modelo a una foto completa para el inventario de ocupación. |
+| Nuevo | `evaluar_modelo.py` (accuracy, reporte y matriz de confusión sobre `dataset/test`) y `consulta.py` (consola de consulta del inventario). |
+
+**Problemas que encontramos al probar y cómo los resolvimos (bueno para contar):**
+1. **OpenCV 5 ya no trae `cv2.HOGDescriptor`.** Fijamos `opencv-python<5` en `requirements.txt`.
+2. **Las fotos del celular no traían las esquinas en el JSON.** Programamos la detección automática con una máscara de blancos y una apertura morfológica vertical, y la verificamos visualmente en las 6 fotos.
+3. **Con umbrales fijos de Canny (50/150), la regla de plaza vacía fallaba según la luz de la foto.** Ahora los umbrales se calculan a partir del brillo de cada foto.
+
 ---
 
 ## 5. Resultados e interpretación
@@ -254,6 +270,15 @@ Ver la sección 5.
 ---
 
 ## 8. Checklist final
+
+### Cómo cubrimos la rúbrica (20 puntos, 5 por criterio)
+
+| Criterio | Qué mostrar para el puntaje alto |
+|---|---|
+| 1. Problema, propósito y clases | Sección 1: un problema concreto (asignar espacios, tarifa y ocupación) y 4 clases que se distinguen por la forma y se justifican por tamaño y tarifa |
+| 2. Dataset y OpenCV | Pasos 1–2 de la demo: 6 fotos propias con su JSON, `dataset/train|test/<clase>` con al menos 6 por clase, separación por foto sin duplicados y `preparar_dataset.py` funcionando |
+| 3. Entrenamiento, predicción y evaluación | Pasos 3–6: modelo entrenado con nuestros datos, predicciones sobre imágenes no usadas al entrenar, accuracy, matriz e **interpretación** (sección 5) |
+| 4. Demostración y dominio técnico | Toda la demo sin tropiezos, explicar las decisiones (sección 4), **las modificaciones** respecto a `cv-lab` y responder las preguntas (sección 6) |
 
 - [ ] Fase 1 copiada en papel (sección 1)
 - [ ] Llegar antes de las **15:50**
